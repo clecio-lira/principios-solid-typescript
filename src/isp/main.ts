@@ -1,0 +1,32 @@
+import { IndividualCustomer } from './classes/customer';
+// ### Interface Segregation Principle (ISP):
+//     Clientes não devem ser forçados a depender de métodos que não usam. Ou seja, crie interfaces pequenas e específicas para cada tipo de cliente.
+
+import { Message } from "./services/message"
+import { Order } from "./classes/order"
+import { Persistency } from "./services/persistency"
+import { Product } from "./classes/products"
+import { ShoppingCart } from "./classes/shopping-cart"
+import { FiftyPercentDiscount, NoDiscount, TenPercentDiscount } from "./classes/discount"
+
+const fiftyPercentDiscount = new FiftyPercentDiscount()
+const tenPercentDiscount = new TenPercentDiscount()
+const noDiscount = new NoDiscount()
+
+const shoppingCart = new ShoppingCart(tenPercentDiscount)
+
+const individualCustomer = new IndividualCustomer("clecio", "lira", "12345678900")
+const message = new Message()
+const persistency = new Persistency()
+const order = new Order(shoppingCart, message, persistency, individualCustomer)
+
+shoppingCart.addItem(new Product("camisa", 49.99))
+shoppingCart.addItem(new Product("caderno", 29.99))
+shoppingCart.addItem(new Product("lapis", 1.99))
+
+console.log(shoppingCart.items)
+console.log(shoppingCart.total())
+console.log(shoppingCart.totalWithDiscount())
+console.log(order.orderStatus)
+order.checkout()
+console.log(order.orderStatus)
